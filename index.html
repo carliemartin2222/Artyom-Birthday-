@@ -72,7 +72,7 @@ p {
 }
 
 .cat {
-  width: 55%;
+  width: %;80
   position: absolute;
   left: 50%;
   bottom: 5%;
@@ -207,6 +207,7 @@ flame.style.transform =
 
 if (taps === totalTaps) {
 flame.style.display = "none";
+  document.querySelector(".candle").style.display = "none";
 smoke.classList.remove("show");
 void smoke.offsetWidth;
 smoke.classList.add("show");
@@ -252,6 +253,7 @@ setTimeout(() => piece.remove(), 4500);
 function restart() {
 taps = 0;
 flame.style.display = "block";
+  document.querySelector(".candle").style.display = "block";
 flame.style.transform = "";
 smoke.classList.remove("show");
 cat.classList.remove("show");
