@@ -193,67 +193,72 @@ const instruction = document.getElementById("instruction");
 const title = document.getElementById("title");
 const button = document.getElementById("tapButton");
 
+function countTap() {
+if (taps >= totalTaps) return;
+
+taps++;
+
+if (taps < totalTaps) {
+instruction.textContent =
+"Almost there... " + (totalTaps - taps) + " more!";
+flame.style.transform =
+"translateX(-50%) scale(" + (1 - taps * 0.08) + ")";
+}
+
+if (taps === totalTaps) {
+flame.style.display = "none";
+smoke.classList.remove("show");
+void smoke.offsetWidth;
+smoke.classList.add("show");
+
+instruction.textContent = "Make a wish! ✨";
+title.textContent = "";
+button.textContent = "Celebrate again!";
+
+setTimeout(function() {
+cat.classList.add("show");
+banner.classList.add("show");
+instruction.textContent = "";
+confetti();
+}, 800);
+}
+}
+
+flame.addEventListener("click", countTap);
 button.addEventListener("click", function() {
-  if (taps >= totalTaps) return;
-
-  taps++;
-
-  if (taps < totalTaps) {
-    instruction.textContent = 
-      "Almost there... " + (totalTaps - taps) + " more!";
-    flame.style.transform = 
-      "translateX(-50%) rotate(" + (taps * 8) + "deg) scale(" + (1 - taps * 0.1) + ")";
-  }
-
-  if (taps === totalTaps) {
-    flame.style.display = "none";
-    smoke.classList.add("show");
-
-    instruction.textContent = "Make a wish! ✨";
-    title.textContent = "";
-
-    setTimeout(function() {
-      cat.classList.add("show");
-      banner.classList.add("show");
-      instruction.textContent = "";
-      button.textContent = "Celebrate again!";
-
-      confetti();
-
-    }, 800);
-  }
-
-  if (taps === totalTaps && button.textContent === "Celebrate again!") {
-    button.onclick = restart;
-  }
+if (taps >= totalTaps) {
+restart();
+} else {
+countTap();
+}
 });
 
 function confetti() {
-  const colors = ["#a5b8d6", "#d9c6e4", "#f5d6a5", "#ffffff"];
+const colors = ["#a5b8d6", "#d9c6e4", "#f5d6a5", "#ffffff"];
 
-  for (let i = 0; i < 70; i++) {
-    const piece = document.createElement("div");
-    piece.className = "confetti";
-    piece.style.left = Math.random() * 100 + "vw";
-    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-    piece.style.animationDelay = Math.random() * 1.5 + "s";
-    document.body.appendChild(piece);
+for (let i = 0; i < 70; i++) {
+const piece = document.createElement("div");
+piece.className = "confetti";
+piece.style.left = Math.random() * 100 + "vw";
+piece.style.background =
+colors[Math.floor(Math.random() * colors.length)];
+piece.style.animationDelay = Math.random() * 1.5 + "s";
+document.body.appendChild(piece);
 
-    setTimeout(() => piece.remove(), 4500);
-  }
+setTimeout(() => piece.remove(), 4500);
+}
 }
 
 function restart() {
-  taps = 0;
-  flame.style.display = "block";
-  flame.style.transform = "translateX(-50%)";
-  smoke.classList.remove("show");
-  cat.classList.remove("show");
-  banner.classList.remove("show");
-  title.textContent = "A little birthday surprise...";
-  instruction.textContent = "Tap the flame 5 times!";
-  button.textContent = "Blow out the candle!";
-  button.onclick = null;
+taps = 0;
+flame.style.display = "block";
+flame.style.transform = "";
+smoke.classList.remove("show");
+cat.classList.remove("show");
+banner.classList.remove("show");
+title.textContent = "A shmol birthday surprise...";
+instruction.textContent = "Tap the flame 5 times!";
+button.textContent = "Blow out the candle!";
 }
 
 </script>
