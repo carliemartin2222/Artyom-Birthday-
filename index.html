@@ -4,9 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Shmol Birthday Surprise!</title>
+<title>A Birthday Surprise</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -16,32 +20,30 @@ body {
   background: #f5f0eb;
   font-family: Georgia, serif;
   overflow-x: hidden;
-  overflow-y: auto;
 }
 
 .scene {
   width: 100%;
   max-width: 500px;
+  padding: 20px;
   text-align: center;
   position: relative;
-  padding: 20px;
-  box-sizing: border-box;
 }
 
 h1 {
-  color: #7186aa;
-  font-size: 28px;
+  color: #8b718e;
+  font-size: 26px;
 }
 
-p {
-  color: #7186aa;
-  font-size: 18px;
+#instruction {
+  color: #8b718e;
+  min-height: 24px;
 }
 
 .cake-area {
   position: relative;
   width: 100%;
-  margin: auto;
+  margin: 20px auto;
 }
 
 .cake {
@@ -53,7 +55,7 @@ p {
   position: absolute;
   width: 75%;
   left: 50%;
-  top:15%;
+  top: 15%;
   transform: translateX(-50%);
 }
 
@@ -68,12 +70,41 @@ p {
 }
 
 @keyframes flicker {
-  from { transform: translateX(-50%) rotate(-2deg) scale(1); }
-  to { transform: translateX(-50%) rotate(2deg) scale(1.03); }
+  from {
+    transform: translateX(-50%) rotate(-1deg) scale(1);
+  }
+  to {
+    transform: translateX(-50%) rotate(1deg) scale(1.02);
+  }
+}
+
+.smoke {
+  position: absolute;
+  width: 60%;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  display: none;
+}
+
+.smoke.show {
+  display: block;
+  animation: smokeUp 1.2s forwards;
+}
+
+@keyframes smokeUp {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50px);
+  }
 }
 
 .cat {
-  width: %;80
+  width: 80%;
   position: absolute;
   left: 50%;
   bottom: 5%;
@@ -87,22 +118,13 @@ p {
 
 .banner {
   display: none;
-  background: #d9e2f1;
-  color: #536c95;
-  border-radius: 15px;
-  padding: 15px;
-  margin-bottom: 15px;
-  font-size: 22px;
+  color: #a17caa;
+  font-size: 25px;
+  margin: 15px 0;
 }
 
 .banner.show {
   display: block;
-  animation: appear 0.6s ease;
-}
-
-@keyframes appear {
-  from { transform: scale(0.5); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
 }
 
 button {
@@ -110,44 +132,25 @@ button {
   color: white;
   border: none;
   padding: 14px 25px;
-  font-size: 17px;
-  border-radius: 20px;
-  margin-top: 20px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-family: Georgia, serif;
   cursor: pointer;
-}
-
-.smoke {
-  position: absolute;
-  width: 8%;
-  left: 50%;
-  top: 2%;
-  transform: translateX(-50%);
-  display: none;
-}
-
-.smoke.show {
-  display: block;
-  animation: smokeUp 1.2s forwards;
-}
-
-@keyframes smokeUp {
-  from { opacity: 1; transform: translate(-50%, 0); }
-  to { opacity: 0; transform: translate(-50%, -40px); }
+  margin-top: 15px;
 }
 
 .confetti {
   position: fixed;
-  top: -20px;
-  width: 8px;
-  height: 12px;
-  animation: fall 3s linear forwards;
-  pointer-events: none;
+  top: -10px;
+  width: 9px;
+  height: 14px;
+  animation: fall 4s linear forwards;
+  z-index: 10;
 }
 
 @keyframes fall {
   to {
     transform: translateY(110vh) rotate(720deg);
-    opacity: 0;
   }
 }
 </style>
@@ -157,16 +160,12 @@ button {
 
 <div class="scene">
 
-  <div id="banner" class="banner">
-    HAPPY BIRTHDAY АRTYOM
-  </div>
-
-  <h1 id="title">A shmol birthday surprise...</h1>
+  <h1 id="title">A little birthday surprise...</h1>
   <p id="instruction">Tap the flame 5 times!</p>
 
-  <div class="cake-area" id="cakeArea">
+  <div class="cake-area">
 
-    <img src="images/cake.PNG" class="cake" alt="Birthday cake">
+    <img src="images/cake.PNG" class="cake" alt="Birthday Cake">
 
     <img src="images/candle.PNG" class="candle" alt="Candle">
 
@@ -174,8 +173,12 @@ button {
 
     <img src="images/smoke.PNG" class="smoke" id="smoke" alt="Smoke">
 
-    <img src="images/cat.PNG" class="cat" id="cat" alt="Birthday cat">
+    <img src="images/cat.PNG" class="cat" id="cat" alt="Birthday Cat">
 
+  </div>
+
+  <div class="banner" id="banner">
+    Happy Birthday! 🎂
   </div>
 
   <button id="tapButton">Blow out the candle!</button>
@@ -187,6 +190,7 @@ let taps = 0;
 const totalTaps = 5;
 
 const flame = document.getElementById("flame");
+const candle = document.querySelector(".candle");
 const smoke = document.getElementById("smoke");
 const cat = document.getElementById("cat");
 const banner = document.getElementById("banner");
@@ -195,78 +199,72 @@ const title = document.getElementById("title");
 const button = document.getElementById("tapButton");
 
 function countTap() {
-if (taps >= totalTaps) return;
+  if (taps >= totalTaps) return;
 
-taps++;
+  taps++;
 
-if (taps < totalTaps) {
-instruction.textContent =
-"Almost there... " + (totalTaps - taps) + " more!";
-flame.style.transform =
-"translateX(-50%) scale(" + (1 - taps * 0.08) + ")";
-}
+  if (taps < totalTaps) {
+    instruction.textContent =
+      "Almost there... " + (totalTaps - taps) + " more!";
+  }
 
-if (taps === totalTaps) {
-flame.style.display = "none";
-  document.querySelector(".candle").style.display = "none";
-smoke.classList.remove("show");
-void smoke.offsetWidth;
-smoke.classList.add("show");
+  if (taps === totalTaps) {
+    flame.style.display = "none";
+    candle.style.display = "none";
+    smoke.classList.add("show");
 
-instruction.textContent = "Make a wish! ✨";
-title.textContent = "";
-button.textContent = "Celebrate again!";
+    instruction.textContent = "Make a wish! ✨";
+    title.textContent = "";
 
-setTimeout(function() {
-cat.classList.add("show");
-banner.classList.add("show");
-instruction.textContent = "";
-confetti();
-}, 800);
-}
+    setTimeout(function() {
+      cat.classList.add("show");
+      banner.classList.add("show");
+      instruction.textContent = "";
+      confetti();
+      button.textContent = "Celebrate again!";
+    }, 800);
+  }
 }
 
 flame.addEventListener("click", countTap);
+
 button.addEventListener("click", function() {
-if (taps >= totalTaps) {
-restart();
-} else {
-countTap();
-}
+  if (taps >= totalTaps) {
+    restart();
+  } else {
+    countTap();
+  }
 });
 
 function confetti() {
-const colors = ["#a5b8d6", "#d9c6e4", "#f5d6a5", "#ffffff"];
+  const colors = ["#a5b8d6", "#d9c6e4", "#f5d6a5", "#ffffff"];
 
-for (let i = 0; i < 70; i++) {
-const piece = document.createElement("div");
-piece.className = "confetti";
-piece.style.left = Math.random() * 100 + "vw";
-piece.style.background =
-colors[Math.floor(Math.random() * colors.length)];
-piece.style.animationDelay = Math.random() * 1.5 + "s";
-document.body.appendChild(piece);
+  for (let i = 0; i < 70; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 1.5 + "s";
+    document.body.appendChild(piece);
 
-setTimeout(() => piece.remove(), 4500);
-}
+    setTimeout(function() {
+      piece.remove();
+    }, 4500);
+  }
 }
 
 function restart() {
-taps = 0;
+  taps = 0;
+  flame.style.display = "block";
+  candle.style.display = "block";
+  smoke.classList.remove("show");
+  cat.classList.remove("show");
+  banner.classList.remove("show");
 
-flame.style.display = "block";
-flame.style.transform = "";
-flame.style.animation = "flicker 0.7s infinite alternate";
-
-document.querySelector(".candle").style.display = "block";
-
-smoke.classList.remove("show");
-cat.classList.remove("show");
-banner.classList.remove("show");
-
-title.textContent = "A little birthday surprise...";
-instruction.textContent = "Tap the flame 5 times!";
-button.textContent = "Blow out the candle!";
+  title.textContent = "A little birthday surprise...";
+  instruction.textContent = "Tap the flame 5 times!";
+  button.textContent = "Blow out the candle!";
 }
 </script>
 
