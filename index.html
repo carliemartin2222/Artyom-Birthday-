@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Birthday Surprise</title>
+<title>A Shmol Birthday Surprise</title>
 
 <style>
 * {
@@ -160,8 +160,8 @@ button {
 
 <div class="scene">
 
-  <h1 id="title">A little birthday surprise...</h1>
-  <p id="instruction">Tap the flame 5 times!</p>
+  <h1 id="title">a shmol birthday surprise...</h1>
+  <p id="instruction">click the flamey thing 5 times!</p>
 
   <div class="cake-area">
 
@@ -178,7 +178,7 @@ button {
   </div>
 
   <div class="banner" id="banner">
-    Happy Birthday! 🎂
+    Happy Birthday Artyom. Желаю вам любви и удачи в предстоящие годы.🐟〰️🎉
   </div>
 
   <button id="tapButton">Blow out the candle!</button>
@@ -205,7 +205,7 @@ function countTap() {
 
   if (taps < totalTaps) {
     instruction.textContent =
-      "Almost there... " + (totalTaps - taps) + " more!";
+      "Keep tapping...😝 " + (totalTaps - taps) + "nuuu not enough tappies!";
   }
 
   if (taps === totalTaps) {
@@ -213,7 +213,7 @@ function countTap() {
     candle.style.display = "none";
     smoke.classList.add("show");
 
-    instruction.textContent = "Make a wish! ✨";
+    instruction.textContent = "✨Make a wish Yoma✨";
     title.textContent = "";
 
     setTimeout(function() {
@@ -221,7 +221,7 @@ function countTap() {
       banner.classList.add("show");
       instruction.textContent = "";
       confetti();
-      button.textContent = "Celebrate again!";
+      button.textContent = "Want more wishings?";
     }, 800);
   }
 }
