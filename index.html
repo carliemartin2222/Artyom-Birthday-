@@ -255,6 +255,7 @@ taps = 0;
 
 flame.style.display = "block";
 flame.style.transform = "";
+flame.style.animation = "flicker 0.7s infinite alternate";
 
 document.querySelector(".candle").style.display = "block";
 
@@ -262,6 +263,10 @@ smoke.classList.remove("show");
 cat.classList.remove("show");
 banner.classList.remove("show");
 
+title.textContent = "A little birthday surprise...";
+instruction.textContent = "Tap the flame 5 times!";
+button.textContent = "Blow out the candle!";
+}
 </script>
 
 </body>
